@@ -1,0 +1,28 @@
+import { useLocation } from "react-router-dom";
+import { useEffect } from "react";
+
+const NotFound = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
+  }, [location.pathname]);
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4">
+      <div className="forex-card max-w-md w-full">
+        <div className="forex-card-body text-center">
+          <h1 className="mb-3 sm:mb-4 text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">404</h1>
+          <p className="mb-4 sm:mb-6 text-lg sm:text-xl text-muted-foreground">Oops! Page not found</p>
+        </div>
+        <div className="forex-card-footer">
+          <a href="/" className="btn-forex-primary w-full text-center inline-block py-2 px-4 sm:px-6">
+            Return to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default NotFound;
